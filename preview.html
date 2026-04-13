@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El portfolio de QA que sí consigue entrevistas | TheQAHub</title>
+
+  <style>
+    /* =========================
+       FUENTES LOCALES
+    ========================== */
+    @font-face {
+      font-family: "TheQAHub Bogart Black";
+      src: url("./Bogart-Black-trial.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "TheQAHub Bogart Semibold";
+      src: url("./Bogart-Semibold-trial.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "TheQAHub Bogart Medium";
+      src: url("./Bogart-Medium-trial.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --primary-color: #5f7868;
+      --secondary-color: #97b79e;
+      --background-color: #d1d6d2;
+      --text-color: #4d5750;
+      --accent-color: #7a857d;
+
+      --paper: #f6f7f5;
+      --paper-soft: #eef1ee;
+      --white: #ffffff;
+      --line: rgba(77, 87, 80, 0.13);
+      --line-strong: rgba(77, 87, 80, 0.22);
+      --shadow-soft: 0 18px 40px rgba(77, 87, 80, 0.08);
+      --shadow-card: 0 12px 28px rgba(77, 87, 80, 0.06);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max-width: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 36px 20px 56px;
+      color: var(--text-color);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(151,183,158,0.24), transparent 26%),
+        radial-gradient(circle at 100% 0%, rgba(95,120,104,0.10), transparent 22%),
+        linear-gradient(180deg, #d9ddd9 0%, #d1d6d2 100%);
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .document {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.90));
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+    .hero {
+      position: relative;
+      padding: 58px 64px 50px;
+      background:
+        linear-gradient(135deg, rgba(95,120,104,0.16), rgba(151,183,158,0.07)),
+        linear-gradient(180deg, #f4f6f3, #eef1ee);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      right: 32px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(151,183,158,0.18), rgba(151,183,158,0.02));
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(95,120,104,0.18), transparent);
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(151,183,158,0.92);
+      background: #d8ddd8;
+      box-shadow: 0 10px 24px rgba(77, 87, 80, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand {
+      margin: 0 0 8px;
+      font-family: "TheQAHub Bogart Semibold", Georgia, serif;
+      font-size: 1.72rem;
+      line-height: 1;
+      letter-spacing: 0.005em;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .brand-meta {
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+    }
+
+    .doc-type {
+      font-size: 0.78rem;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-color);
+      border: 1px solid rgba(95,120,104,0.16);
+      background: rgba(255,255,255,0.58);
+      padding: 11px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 36px;
+      align-items: end;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 16px;
+      font-family: "TheQAHub Bogart Semibold", Georgia, serif;
+      font-size: 4.3rem;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--primary-color);
+      max-width: 760px;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 1.16rem;
+      color: var(--accent-color);
+      max-width: 680px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-lead {
+      max-width: 620px;
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--text-color);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .hero-note {
+      padding: 24px 24px 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(95,120,104,0.13);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-note-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .hero-note p {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.58;
+      color: var(--text-color);
+    }
+
+    .hero-quote {
+      padding: 20px 22px;
+      border-left: 3px solid var(--secondary-color);
+      background: rgba(151,183,158,0.13);
+      border-radius: 0 18px 18px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    /* =========================
+       CONTENT
+    ========================== */
+    .content {
+      padding: 36px 64px 58px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.84));
+    }
+
+    .section {
+      position: relative;
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 12px;
+    }
+
+    .section-wide {
+      max-width: 770px;
+    }
+
+    .section-narrow {
+      max-width: 560px;
+    }
+
+    .section-offset {
+      max-width: 660px;
+      margin-left: auto;
+    }
+
+    .section-panel {
+      max-width: 740px;
+      padding: 30px 30px 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(151,183,158,0.12), rgba(151,183,158,0.06));
+      border: 1px solid rgba(95,120,104,0.11);
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary-color);
+      background: rgba(95,120,104,0.08);
+      border: 1px solid rgba(95,120,104,0.10);
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: "TheQAHub Bogart Medium", Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--primary-color);
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.06rem;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--primary-color);
+    }
+
+    p {
+      margin: 0 0 15px;
+      font-size: 1.03rem;
+      color: var(--text-color);
+    }
+
+    .lead {
+      font-size: 1.1rem;
+    }
+
+    .quote-block {
+      margin: 24px 0 12px;
+      padding: 28px 28px 26px;
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      max-width: 620px;
+    }
+
+    .quote-block p {
+      margin: 0;
+      font-family: "TheQAHub Bogart Medium", Georgia, serif;
+      font-size: 1.7rem;
+      line-height: 1.08;
+      color: var(--primary-color);
+      letter-spacing: -0.025em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      padding: 22px 22px 18px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(95,120,104,0.12);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      color: var(--primary-color);
+      font-size: 1rem;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.985rem;
+    }
+
+    .list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 11px;
+      font-size: 1rem;
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.78em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+      transform: translateY(-50%);
+    }
+
+    .aside-line {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.96rem;
+      color: var(--accent-color);
+    }
+
+    /* =========================
+       CTA
+    ========================== */
+    .cta {
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+      padding: 36px 34px 34px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(95,120,104,0.98), rgba(122,133,125,0.96));
+      color: #f4f6f4;
+      box-shadow: 0 20px 40px rgba(77, 87, 80, 0.15);
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: -32px;
+      right: -32px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+    }
+
+    .cta .eyebrow {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.12);
+      color: #ffffff;
+    }
+
+    .cta h2,
+    .cta p {
+      position: relative;
+      z-index: 1;
+      color: #f4f6f4;
+    }
+
+    .cta h2 {
+      font-family: "TheQAHub Bogart Semibold", Georgia, serif;
+      font-size: 2.2rem;
+    }
+
+    .cta p {
+      max-width: 700px;
+    }
+
+    .cta-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      padding: 14px 22px;
+      max-width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.10);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cta-link:hover {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.28);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 64px 28px;
+      background: rgba(255,255,255,0.54);
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--accent-color);
+    }
+
+    .footer-brand {
+      font-family: "TheQAHub Bogart Semibold", Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--primary-color);
+    }
+
+    .footer-meta {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    /* =========================
+       PRINT
+    ========================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .document {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        border-radius: 0;
+        backdrop-filter: none;
+      }
+
+      .hero,
+      .content,
+      .footer {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .section,
+      .card,
+      .section-panel,
+      .quote-block,
+      .cta,
+      .hero-note {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+    @media (max-width: 920px) {
+      body {
+        padding: 0;
+      }
+
+      .document {
+        border-radius: 0;
+      }
+
+      .hero {
+        padding: 36px 24px 34px;
+      }
+
+      .content {
+        padding: 24px 24px 38px;
+      }
+
+      .footer {
+        padding: 18px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 30px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-main h1 {
+        font-size: 3rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .card {
+        grid-column: 1 / -1;
+      }
+
+      .section-offset,
+      .section-wide,
+      .section-narrow,
+      .section-panel {
+        max-width: 100%;
+        margin-left: 0;
+      }
+
+      .cta-link {
+        white-space: normal;
+        word-break: break-word;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand-wrap">
+          <img src="diegoFotoPerfil.png" alt="Logo TheQAHub" class="logo" />
+          <div class="brand-copy">
+            <div class="brand">&lt;/TheQAHub&gt;</div>
+            <div class="brand-meta">QA realista · contenido con criterio · enfoque profesional</div>
+          </div>
+        </div>
+        <div class="doc-type">Guía editorial</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-main">
+          <h1>El portfolio de QA que sí consigue entrevistas</h1>
+          <p class="subtitle">Cómo destacar como QA Engineer en 2026</p>
+          <p class="hero-lead">
+            El mercado ha cambiado. Y bastante. Hoy ya no basta con decir que sabes testing: necesitas demostrar cómo piensas, cómo trabajas y qué valor podrías aportar desde el primer día.
+          </p>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-note">
+            <span class="hero-note-label">Idea central</span>
+            <p>
+              Un portfolio no debería sonar a ejercicio académico. Debería parecer una muestra real de cómo trabajarías dentro de un equipo.
+            </p>
+          </div>
+
+          <div class="hero-quote">
+            La diferencia no la marca quien acumula más teoría, sino quien sabe convertir conocimiento en evidencia.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <article class="section section-wide">
+        <span class="eyebrow">Introducción</span>
+        <h2>Por qué el portfolio ya no es opcional</h2>
+        <p class="lead">
+          El acceso al mundo del Quality Assurance ha cambiado de forma significativa en los últimos años. La creciente demanda de testers ha venido acompañada de un aumento considerable en la competencia, especialmente en perfiles junior y mid-level. En consecuencia, dominar conceptos básicos de testing ya no es suficiente para destacar.
+        </p>
+        <p>
+          En este escenario, el portfolio ha dejado de ser un elemento complementario para convertirse en un factor decisivo. Ya no se trata únicamente de mostrar conocimientos, sino de demostrar la capacidad real de analizar, detectar problemas y aportar valor en contextos similares a los de una empresa.
+        </p>
+        <p>
+          Esta guía no pretende ofrecer una lista genérica de consejos repetidos hasta el cansancio. Lo que busca es algo más útil: un enfoque práctico, honesto y profesional sobre cómo construir un perfil que resulte creíble, diferenciador y valioso en los procesos de selección actuales.
+        </p>
+      </article>
+
+      <article class="section section-offset">
+        <span class="eyebrow">Mercado QA</span>
+        <h2>La realidad del mercado</h2>
+        <p>
+          Uno de los errores más frecuentes es asumir que el conocimiento técnico, por sí solo, garantiza oportunidades laborales. Sin embargo, las empresas no contratan conocimiento aislado; contratan la capacidad de aplicarlo con criterio en situaciones reales.
+        </p>
+        <p>
+          Hoy en día, muchos candidatos presentan perfiles parecidos: cursos completados, bases teóricas similares y cierta familiaridad con herramientas conocidas. El problema es evidente: cuando todo el mundo muestra lo mismo, casi nadie consigue diferenciarse.
+        </p>
+        <p>
+          La diferencia real aparece cuando un candidato enseña cómo trabaja. Cómo estructura un test, cómo documenta una incidencia, cómo automatiza un flujo con lógica o cómo valida una API con intención. Ahí cambia la percepción. Ahí dejas de parecer un perfil prometedor y empiezas a parecer un perfil útil.
+        </p>
+      </article>
+
+      <article class="section section-narrow">
+        <span class="eyebrow">Error crítico</span>
+        <h2>Portfolios irrelevantes</h2>
+        <p>
+          Una parte importante de los portfolios en QA comparten el mismo problema: no representan escenarios reales de trabajo.
+        </p>
+        <p>
+          Es habitual encontrar repositorios con ejemplos básicos, pruebas demasiado elementales o documentación superficial. Ese tipo de contenido puede demostrar que alguien ha tocado una herramienta, pero no permite a un reclutador valorar si esa persona sabría desenvolverse en un proyecto de verdad.
+        </p>
+
+        <div class="quote-block">
+          <p>“¿Podría esta persona trabajar en mi equipo desde el primer mes?”</p>
+        </div>
+
+        <p>
+          Un portfolio eficaz no se mide por la cantidad de proyectos, sino por la calidad, la relevancia y la intención con la que están planteados. Si esa pregunta no obtiene una respuesta clara, el portfolio no está cumpliendo su función.
+        </p>
+      </article>
+
+      <article class="section">
+        <div class="section-panel">
+          <span class="eyebrow">Portfolio competitivo</span>
+          <h2>Qué debería incluir de verdad</h2>
+          <p>
+            Un portfolio sólido no necesita ser complejo, pero sí estar bien enfocado. De hecho, suele resultar mucho más convincente mostrar pocos proyectos bien trabajados que acumular ejemplos superficiales que apenas dicen nada.
+          </p>
+
+          <div class="cards">
+            <div class="card">
+              <h4>1. Testing sobre una aplicación real</h4>
+              <p>
+                Diseñar casos de prueba con criterio, ejecutar pruebas manuales estructuradas y documentar resultados de forma profesional. La capacidad para detectar errores relevantes y describirlos con claridad sigue siendo uno de los aspectos más valorados.
+              </p>
+            </div>
+
+            <div class="card">
+              <h4>2. Automatización con sentido</h4>
+              <p>
+                Implementar pruebas end-to-end con Cypress o Playwright permite demostrar conocimientos técnicos, sí, pero también organización, mantenibilidad y criterio. Automatizar por automatizar impresiona poco; elegir bien qué automatizar dice mucho más.
+              </p>
+            </div>
+
+            <div class="card full">
+              <h4>3. Testing de APIs</h4>
+              <p>
+                Validar endpoints con herramientas como Postman, estructurar colecciones y definir assertions consistentes aporta una visión más completa del testing y acerca el perfil a entornos profesionales reales. Un QA que entiende varias capas del producto transmite una imagen mucho más sólida.
+              </p>
+            </div>
+          </div>
+
+          <div class="aside-line">
+            En conjunto, estos elementos construyen un perfil equilibrado: alguien capaz de abordar pruebas manuales, automatización y validación de servicios con una lógica coherente.
+          </div>
+        </div>
+      </article>
+
+      <article class="section section-wide">
+        <span class="eyebrow">Diferenciación</span>
+        <h2>Más allá de las herramientas</h2>
+        <p>
+          Aprender herramientas es necesario, pero no suficiente. La verdadera diferenciación no proviene de conocer más comandos o más frameworks, sino de comprender por qué se está probando algo, qué riesgos existen, qué impacto tiene un fallo y cómo conviene priorizar el trabajo.
+        </p>
+        <p>
+          Un QA que destaca no es simplemente alguien técnico. Es alguien que observa bien, piensa con criterio y toma decisiones razonables. La capacidad de análisis, el pensamiento crítico y la atención al detalle no son extras: son parte del núcleo del perfil.
+        </p>
+        <p>
+          A esto se suma un factor que a menudo se infravalora: la capacidad de adaptación. Cada organización tiene su propia cultura, sus procesos, su nivel de madurez en testing y su forma de entender la calidad. Un profesional valioso es aquel que sabe leer ese contexto, integrarse y evolucionar dentro de él sin depender de una única forma de trabajar.
+        </p>
+        <p>
+          Integrarse en un equipo implica mucho más que ejecutar pruebas. Supone colaborar con desarrollo, producto y otros perfiles técnicos, participar activamente en el ciclo de entrega y entender cómo fluye el trabajo de verdad, no solo en teoría.
+        </p>
+        <p>
+          Y luego está la visibilidad. Compartir aprendizajes, documentar procesos o explicar decisiones no solo refuerza la comprensión propia, sino que también posiciona al profesional dentro del ecosistema. En un mercado lleno de perfiles parecidos, ser visible deja de ser un detalle y pasa a ser una ventaja competitiva bastante seria.
+        </p>
+      </article>
+
+      <article class="section section-offset">
+        <span class="eyebrow">Rol del QA</span>
+        <h2>Dentro del equipo</h2>
+        <p>
+          El papel del QA ha evolucionado de forma evidente. Ya no se espera un perfil pasivo que valida entregas al final del proceso, sino una figura activa en la calidad del producto.
+        </p>
+        <p>
+          Eso implica asumir responsabilidades que van más allá de la ejecución de tests. Un QA debe ser capaz de reportar incidencias de forma clara y estructurada, asegurándose de que cualquier miembro del equipo pueda entender el problema sin ambigüedades. Pero reportar no basta.
+        </p>
+        <ul class="list">
+          <li>Hay que hacer seguimiento.</li>
+          <li>Hay que validar la corrección.</li>
+          <li>Hay que priorizar con sentido.</li>
+          <li>Y, cuando toca insistir, hay que insistir.</li>
+        </ul>
+        <p>
+          Un bug no desaparece cuando se registra, sino cuando se corrige y se verifica correctamente. En ese sentido, el QA conecta distintas áreas del equipo y contribuye a que los problemas se resuelvan con eficiencia, antes de que se normalicen fallos, deuda o estándares de calidad cada vez más flojos.
+        </p>
+        <p>
+          Por eso una de las formas más acertadas de entender este rol es como la de un auténtico <strong>guardián del código</strong>: no para bloquear avances, sino para proteger la calidad del producto y sostener el nivel de exigencia que un entorno profesional necesita.
+        </p>
+      </article>
+
+      <article class="section section-narrow">
+        <span class="eyebrow">Idioma</span>
+        <h2>La importancia del inglés</h2>
+        <p>
+          En un mercado cada vez más globalizado, el dominio del inglés se ha convertido en un requisito prácticamente imprescindible.
+        </p>
+        <p>
+          Gran parte de la documentación técnica, las herramientas, las comunidades y los mejores recursos de aprendizaje están en inglés. Además, muchas empresas trabajan en entornos internacionales donde la comunicación diaria ocurre en ese idioma.
+        </p>
+        <p>
+          No se trata solo de empleabilidad. Se trata también de acceso a conocimiento de mayor calidad, de actualización constante y de capacidad para desenvolverse con soltura en equipos distribuidos. Limitarse a un único idioma reduce, y mucho, el margen de crecimiento profesional.
+        </p>
+      </article>
+
+      <article class="section section-wide">
+        <span class="eyebrow">Empresas</span>
+        <h2>Qué buscan realmente</h2>
+        <p>
+          Las organizaciones no buscan testers perfectos. Buscan perfiles fiables. Personas capaces de integrarse en un equipo, comprender un producto y contribuir de manera constante a mejorar su calidad.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h4>Comunicación clara</h4>
+            <p>
+              Un bug bien explicado puede ser más valioso que una automatización compleja mal planteada. La claridad al comunicar sigue siendo una ventaja diferencial.
+            </p>
+          </div>
+
+          <div class="card">
+            <h4>Autonomía real</h4>
+            <p>
+              Saber organizar tareas, tomar decisiones razonables y avanzar sin depender de supervisión constante transmite confianza.
+            </p>
+          </div>
+
+          <div class="card full">
+            <h4>Adaptabilidad</h4>
+            <p>
+              Cada proyecto tiene sus particularidades. La capacidad para aprender rápido, entender nuevas dinámicas de trabajo y colaborar con perfiles distintos es uno de los indicadores más claros de potencial.
+            </p>
+          </div>
+        </div>
+
+        <p class="aside-line">
+          En consecuencia, un buen portfolio no debería reflejar únicamente habilidades técnicas. También debería dejar entrever una forma de trabajar alineada con entornos reales.
+        </p>
+      </article>
+
+      <article class="section">
+        <div class="section-panel">
+		<span class="eyebrow">Errores a evitar</span>
+		<h2>Qué limita tu crecimiento como QA</h2>
+		<p>
+		  Existen ciertos patrones que frenan la evolución profesional de muchos perfiles dentro del testing. No suelen ser fallos espectaculares. De hecho, suelen ser errores silenciosos, repetidos y muy comunes.
+		</p>
+		<ul class="list">
+		  <li><strong>Quedarse en la teoría.</strong> El conocimiento que no se aplica pierde valor con rapidez.</li>
+		  <li><strong>Replicar sin entender.</strong> Seguir tutoriales puede servir al inicio, pero no sustituye la comprensión real.</li>
+		  <li><strong>Evitar la exposición.</strong> No compartir avances, dudas o aprendizajes reduce las oportunidades de feedback, conexión y crecimiento.</li>
+		</ul>
+		<p>
+		  Evitar estos errores no garantiza el éxito de forma automática, pero sí elimina muchas de las barreras que impiden avanzar cuando el nivel técnico, en teoría, ya debería empezar a notarse.
+		</p>
+	</div>
+      </article>
+
+      <article class="section section-offset">
+        <span class="eyebrow">Conclusión</span>
+        <h2>Lo que marca la diferencia este año</h2>
+        <p>
+          Destacar como QA en 2026 no depende únicamente del nivel técnico, sino de la capacidad de demostrar valor de forma clara, concreta y creíble.
+        </p>
+        <p>
+          El portfolio se ha consolidado como la herramienta principal para conseguirlo. Construir uno sólido requiere tiempo, criterio y enfoque, pero sus efectos son evidentes: mejora la percepción profesional, refuerza la confianza del reclutador y convierte el discurso en evidencia.
+        </p>
+        <p>
+          Al final, la diferencia no la marca quien más sabe en abstracto, sino quien mejor demuestra lo que sabe hacer cuando importa.
+        </p>
+      </article>
+
+      <article class="cta">
+        <span class="eyebrow">Sobre TheQAHub</span>
+        <h2>&lt;/TheQAHub&gt;</h2>
+        <p>
+          TheQAHub nace con el objetivo de ofrecer una visión real del mundo del testing, alejándose del enfoque superficial que todavía predomina en muchos recursos formativos.
+        </p>
+        <p>
+          Si quieres profundizar en QA, construir proyectos con lógica profesional y desarrollar habilidades que realmente marquen la diferencia, aquí tienes el siguiente paso.
+        </p>
+        <a href="https://www.theqahub.es" class="cta-link" target="_blank" rel="noopener noreferrer">
+          https://www.theqahub.es
+        </a>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">&lt;/TheQAHub&gt;</div>
+      <div class="footer-meta">QA editorial document · premium layout</div>
+    </footer>
+  </main>
+</body>
+</html>
